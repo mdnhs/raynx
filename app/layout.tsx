@@ -1,27 +1,28 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Space_Grotesk } from "next/font/google"
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google"
+import { ReactLenis } from "lenis/react"
 
+import "lenis/dist/lenis.css"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-// One family carries the whole page; display text differs by weight and
-// tracking only.
-const spaceGrotesk = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-sans",
 })
 
-const fontMono = Geist_Mono({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raynx.ie"),
-  title: "Raynx — Software, SEO and digital marketing",
+  title: "Raynx — We design & build brands that move",
   description:
-    "Raynx is a Dublin company building custom software and websites, and growing them with SEO and digital marketing. Our new website is launching soon.",
+    "Raynx is a design-led digital agency. We help startups and growing brands launch faster with UI/UX design, development, SEO and growth marketing under one roof.",
 }
 
 export default function RootLayout({
@@ -32,16 +33,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={cn(
-        "antialiased",
-        fontMono.variable,
-        "font-sans",
-        spaceGrotesk.variable
+        "font-sans antialiased",
+        dmSans.variable,
+        bricolage.variable
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        {/* Smooth wheel scrolling. Lenis stands down for reduced motion, and
+            leaves nested scrollers (menu, stories, textarea) to the browser. */}
+        <ReactLenis
+          root
+          options={{ autoRaf: true, anchors: true, allowNestedScroll: true }}
+        />
+        {children}
       </body>
     </html>
   )
