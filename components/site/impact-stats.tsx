@@ -1,7 +1,6 @@
-import { Reveal } from "@/components/site/reveal-block"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
-import { cn } from "@/lib/utils"
+import { StatCards } from "@/components/site/stat-cards"
 
 const STATS = [
   { value: "96%", label: "Satisfaction", caption: "client satisfaction" },
@@ -37,56 +36,7 @@ export function ImpactStats() {
         </RevealHeading>
       </div>
 
-      <Reveal
-        as="ul"
-        stagger
-        className="grid w-full grid-cols-1 border-t border-l border-raynx-line sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {STATS.map((stat, index) => (
-          <li
-            key={stat.label}
-            className={cn(
-              "flex h-64 min-w-0 flex-col justify-between border-r border-b border-raynx-line p-6 lg:h-[360px] xl:p-8",
-              stat.featured ? "bg-raynx-black text-white" : "bg-white"
-            )}
-          >
-            <div
-              className={cn(
-                "flex items-center justify-between text-raynx-muted",
-                stat.featured && "text-raynx-muted-dark"
-              )}
-            >
-              <span aria-hidden="true" className="text-[13px] font-medium">
-                /{String(index + 1).padStart(2, "0")}
-              </span>
-              <span
-                className={cn(
-                  "border px-2.5 py-[5px] text-xs leading-4 font-medium",
-                  stat.featured
-                    ? "border-raynx-line-dark text-white"
-                    : "border-raynx-line text-raynx-black"
-                )}
-              >
-                {stat.label}
-              </span>
-            </div>
-            <div className="flex flex-col gap-3.5">
-              <p className="font-display text-[56px] leading-none font-medium tracking-[-0.04em] whitespace-nowrap xl:text-[72px]">
-                {stat.value}
-              </p>
-              <p
-                className={cn(
-                  // Two lines are reserved where captions wrap, so values align.
-                  "text-[15px] leading-[1.4] lg:min-h-[42px] xl:min-h-0",
-                  stat.featured ? "text-raynx-muted-dark" : "text-raynx-muted"
-                )}
-              >
-                {stat.caption}
-              </p>
-            </div>
-          </li>
-        ))}
-      </Reveal>
+      <StatCards stats={STATS} />
     </section>
   )
 }
