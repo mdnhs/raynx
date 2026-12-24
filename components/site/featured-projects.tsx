@@ -1,11 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
+import { ViewTransition } from "react"
 
 import { Reveal } from "@/components/site/reveal-block"
 import { CtaButton } from "@/components/site/cta-button"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
-import type { Project } from "@/lib/projects"
+import { coverName, type Project } from "@/lib/projects"
 
 const PROJECTS = [
   {
@@ -47,25 +48,35 @@ const PROJECTS = [
 ]
 
 // Figma "Project Card", node 224:965; hover state node 378:4928.
-export function ProjectCard({
-  project,
-}: {
-  project: Project
-}) {
+export function ProjectCard({ project }: { project: Project }) {
+  const picture = (
+    <div className="relative aspect-[588/440] overflow-clip">
+      <Image
+        src={project.image}
+        alt={project.alt}
+        fill
+        sizes="(min-width: 1240px) 588px, (min-width: 768px) 50vw, 100vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.1628] group-focus-visible:scale-[1.1628] motion-reduce:transform-none! motion-reduce:transition-none"
+      />
+    </div>
+  )
   return (
     <Link
       href={project.href ?? "/work"}
       className="group flex flex-col gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
     >
-      <div className="relative aspect-[588/440] overflow-clip">
-        <Image
-          src={project.image}
-          alt={project.alt}
-          fill
-          sizes="(min-width: 1240px) 588px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.1628] group-focus-visible:scale-[1.1628] motion-reduce:transform-none! motion-reduce:transition-none"
-        />
-      </div>
+      {project.href ? (
+        // The same name as the case study's cover, so the two morph.
+        <ViewTransition
+          name={coverName(project.href)}
+          share="morph"
+          default="none"
+        >
+          {picture}
+        </ViewTransition>
+      ) : (
+        picture
+      )}
       <div className="flex items-center gap-4 sm:gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-3 self-stretch">
           <ul className="flex flex-wrap gap-2">

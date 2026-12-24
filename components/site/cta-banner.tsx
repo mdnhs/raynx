@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/reveal-block"
 import { CtaButton } from "@/components/site/cta-button"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
+import { Spotlight } from "@/components/site/spotlight"
 
 const PROMISES = ["Reply within 24h", "Fixed-price quotes", "NDA on request"]
 
@@ -12,8 +13,9 @@ export function CtaBanner() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="flex flex-col items-center gap-10 bg-raynx-black px-5 py-16 text-center text-white lg:py-[120px]"
+      className="group relative isolate flex flex-col items-center gap-10 overflow-hidden bg-raynx-black px-5 py-16 text-center text-white lg:py-[120px]"
     >
+      <Spotlight tone="brand" />
       <div className="flex flex-col items-center gap-5">
         <SectionBadge className="text-raynx-black">Let’s talk</SectionBadge>
         <RevealHeading

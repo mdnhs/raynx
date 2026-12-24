@@ -8,6 +8,7 @@ import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
 import { GridBackdrop } from "@/components/site/grid-backdrop"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
+import { Parallax } from "@/components/site/parallax"
 import { Reveal } from "@/components/site/reveal-block"
 import { SectionTitle } from "@/components/site/section-title"
 
@@ -100,20 +101,17 @@ export default function ArticlePage() {
         </Reveal>
       </header>
 
-      <Reveal
-        delay={0.3}
-        duration={1}
-        margin="0px"
-        className="relative aspect-[4/3] w-full md:aspect-[2/1] xl:aspect-auto xl:h-[700px]"
-      >
-        <Image
-          src="/about/studio.jpg"
-          alt="Two teammates sharing a high five over a laptop"
-          fill
-          loading="eager"
-          sizes="100vw"
-          className="object-cover"
-        />
+      <Reveal delay={0.3} duration={1} margin="0px">
+        <Parallax className="aspect-[4/3] w-full md:aspect-[2/1] xl:aspect-auto xl:h-[700px]">
+          <Image
+            src="/about/studio.jpg"
+            alt="Two teammates sharing a high five over a laptop"
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover"
+          />
+        </Parallax>
       </Reveal>
 
       <div className="bg-white">

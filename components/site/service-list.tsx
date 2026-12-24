@@ -75,7 +75,11 @@ export function ServiceList() {
         return (
           <li key={service.slug} className="border-t border-raynx-line">
             <Link
-              href={`/services/${service.slug}`}
+              href={
+                service.slug === "ui-ux-design"
+                  ? `/services/${service.slug}`
+                  : "/contact"
+              }
               onPointerMove={(event) => {
                 if (event.pointerType === "mouse") aim(i, 90)
               }}

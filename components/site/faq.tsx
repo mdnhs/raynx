@@ -93,19 +93,19 @@ export function Faq({
               >
                 <Accordion.Header>
                   <Accordion.Trigger className="group flex w-full cursor-pointer items-center gap-6 py-7 text-left transition-[padding] duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-raynx-blue data-panel-open:pb-4 motion-reduce:transition-none">
-                    <span className="flex-1 font-display text-lg leading-[27px] font-medium tracking-[-0.01em] sm:text-[22px]">
+                    <span className="flex-1 font-display text-lg leading-[27px] font-medium tracking-[-0.01em] transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-raynx-blue motion-reduce:translate-none! sm:text-[22px]">
                       {faq.question}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex size-9 shrink-0 items-center justify-center bg-[#f4f4f4] group-data-panel-open:bg-raynx-black"
+                      className="flex size-9 shrink-0 items-center justify-center bg-[#f4f4f4] transition-[background-color,rotate] duration-500 ease-out group-hover:rotate-90 group-hover:bg-raynx-blue group-data-panel-open:rotate-180 group-data-panel-open:bg-raynx-black group-hover:group-data-panel-open:bg-raynx-blue motion-reduce:rotate-none! motion-reduce:transition-none"
                     >
                       <Image
                         src="/faq/plus.svg"
                         alt=""
                         width={16}
                         height={16}
-                        className="group-data-panel-open:hidden"
+                        className="group-hover:brightness-0 group-hover:invert group-data-panel-open:hidden"
                       />
                       <Image
                         src="/faq/minus.svg"

@@ -10,18 +10,18 @@ const GROUPS = [
     heading: "Design",
     links: [
       { label: "UI/UX design", href: "/services/ui-ux-design" },
-      { label: "Mobile app design", href: "/services/mobile-app-design" },
-      { label: "SaaS design", href: "/services/saas-design" },
-      { label: "Graphic design", href: "/services/graphic-design" },
+      { label: "Mobile app design", href: "/services" },
+      { label: "SaaS design", href: "/services" },
+      { label: "Graphic design", href: "/services" },
     ],
   },
   {
     heading: "Development",
     links: [
-      { label: "Website development", href: "/services/website-development" },
-      { label: "MVP development", href: "/services/mvp-development" },
-      { label: "WordPress", href: "/services/wordpress" },
-      { label: "Webflow", href: "/services/webflow" },
+      { label: "Website development", href: "/services" },
+      { label: "MVP development", href: "/services" },
+      { label: "WordPress", href: "/services" },
+      { label: "Webflow", href: "/services" },
     ],
   },
   {
@@ -85,7 +85,7 @@ export function Footer() {
                   <li key={link.label} className="flex">
                     <Link
                       href={link.href}
-                      className={`text-sm leading-[18px] text-raynx-muted transition-colors hover:text-raynx-black motion-reduce:transition-none ${FOCUS}`}
+                      className={`text-sm leading-[18px] text-raynx-muted transition-[color,translate] duration-300 hover:translate-x-1 hover:text-raynx-blue motion-reduce:translate-none! motion-reduce:transition-none ${FOCUS}`}
                     >
                       {link.label}
                     </Link>
@@ -107,7 +107,7 @@ export function Footer() {
             >
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className={`font-display text-[length:min(5.5rem,11vw)] leading-[1.2045] font-medium tracking-[-0.04em] ${FOCUS}`}
+                className={`gradient-sweep font-display text-[length:min(5.5rem,11vw)] leading-[1.2045] font-medium tracking-[-0.04em] ${FOCUS}`}
               >
                 {CONTACT_EMAIL}
               </a>
@@ -142,7 +142,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      className={`${className} ${FOCUS}`}
+                      className={`${className} transition-[color,translate] duration-300 hover:-translate-y-1 hover:text-raynx-blue motion-reduce:translate-none! ${FOCUS}`}
                     >
                       {content}
                     </a>

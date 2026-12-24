@@ -50,16 +50,22 @@ export function Newsletter() {
             className="flex w-full flex-col items-start gap-4 lg:w-[520px] lg:shrink-0"
           >
             <div className="flex w-full flex-col items-start gap-3 sm:flex-row sm:items-end">
-              <label className="flex w-full min-w-0 flex-1 flex-col gap-2 text-[13px] leading-[17px] font-medium">
+              <label className="group/field flex w-full min-w-0 flex-1 flex-col gap-2 text-[13px] leading-[17px] font-medium transition-colors duration-300 focus-within:text-raynx-blue">
                 Email address
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="you@company.com"
-                  className="h-[52px] w-full bg-[#f4f4f4] px-4 text-[15px] font-normal placeholder:text-raynx-faint focus-visible:outline-2 focus-visible:outline-raynx-blue"
-                />
+                <span className="relative block text-raynx-black">
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    className="h-[52px] w-full bg-[#f4f4f4] px-4 text-[15px] font-normal transition-[background-color,box-shadow] duration-300 placeholder:text-raynx-faint hover:bg-[#eeeef0] focus:bg-white focus:shadow-[0_10px_30px_-15px_rgb(46_91_255/0.45)] focus-visible:outline-2 focus-visible:outline-raynx-blue"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-raynx-gradient transition-[scale] duration-500 ease-out group-focus-within/field:scale-x-100 motion-reduce:transition-none"
+                  />
+                </span>
               </label>
               <CtaSubmit>Subscribe</CtaSubmit>
             </div>

@@ -8,6 +8,7 @@ import { PageHero } from "@/components/site/page-hero"
 import { Reveal } from "@/components/site/reveal-block"
 import { SectionTitle } from "@/components/site/section-title"
 import { ServiceList } from "@/components/site/service-list"
+import { Spotlight } from "@/components/site/spotlight"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -186,12 +187,14 @@ export default function ServicesPage() {
                 <li
                   key={plan.name}
                   className={cn(
-                    "flex min-w-0 flex-col items-start gap-8 border p-6 xl:p-10",
+                    "group gradient-ring relative isolate flex min-w-0 flex-col items-start gap-8 border p-6 xl:p-10",
+                    "transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-24px_rgb(11_11_11/0.25)] motion-reduce:translate-none! motion-reduce:transition-none",
                     dark
                       ? "border-[#2b2b2b] bg-raynx-black text-white"
                       : "border-raynx-line bg-white"
                   )}
                 >
+                  <Spotlight tone={dark ? "light" : "blue"} />
                   <div className="flex w-full flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-[22px] leading-[1.27] font-medium tracking-[-0.01em]">
                       {plan.name}

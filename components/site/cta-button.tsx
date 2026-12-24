@@ -168,6 +168,7 @@ export function CtaButton({
       <MotionLink
         {...HOVER}
         variants={LABEL[variant]}
+        data-magnetic
         className={ctaClass(variant, className)}
         {...props}
       >
@@ -189,6 +190,7 @@ export function CtaSubmit({
       <motion.button
         {...HOVER}
         type="submit"
+        data-magnetic
         className={ctaClass("primary", cn("cursor-pointer", className))}
         {...props}
       >

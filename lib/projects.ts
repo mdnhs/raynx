@@ -73,3 +73,6 @@ export const FILTERS = [
 
 export const countProjects = (tag: string) =>
   PROJECTS.filter((project) => !tag || project.tags.includes(tag)).length
+
+// What a case study's picture is called while pages change.
+export const coverName = (href: string) => `cover${href.replaceAll("/", "-")}`

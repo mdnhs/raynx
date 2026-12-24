@@ -218,13 +218,13 @@ export function SuccessStories() {
           onTouchStart={() => (touching.current = true)}
           onTouchEnd={() => (touching.current = false)}
           onTouchCancel={() => (touching.current = false)}
-          className="relative flex scroll-px-[max(20px,calc((100%-1200px)/2))] [scrollbar-width:none] gap-5 overflow-x-auto px-[max(20px,calc((100%-1200px)/2))] select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-raynx-blue pointer-coarse:snap-x pointer-coarse:snap-mandatory pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing"
+          className="relative -my-3 flex scroll-px-[max(20px,calc((100%-1200px)/2))] [scrollbar-width:none] gap-5 overflow-x-auto px-[max(20px,calc((100%-1200px)/2))] py-3 select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-raynx-blue pointer-coarse:snap-x pointer-coarse:snap-mandatory pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing"
         >
           {stories.map((story) => (
             <li
               key={story.name}
               className={cn(
-                "relative aspect-[380/520] w-[min(380px,calc(100vw-60px))] shrink-0 snap-start overflow-hidden",
+                "group relative aspect-[380/520] w-[min(380px,calc(100vw-60px))] shrink-0 snap-start overflow-hidden transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_20px_30px_-18px_rgb(11_11_11/0.4)] motion-reduce:translate-none!",
                 story.tint
               )}
             >
@@ -234,7 +234,7 @@ export function SuccessStories() {
                 width={story.photo.width}
                 height={story.photo.height}
                 draggable={false}
-                className="absolute max-w-none"
+                className="absolute max-w-none transition-[scale] duration-700 ease-out group-hover:scale-105 motion-reduce:scale-none!"
                 style={{
                   left: `${(story.photo.left / 380) * 100}%`,
                   top: `${(story.photo.top / 520) * 100}%`,
@@ -262,7 +262,7 @@ export function SuccessStories() {
                     setActive(story.name)
                     setPaused(false)
                   }}
-                  className="absolute top-1/2 left-1/2 flex size-[52px] -translate-1/2 items-center justify-center bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raynx-blue"
+                  className="absolute top-1/2 left-1/2 flex size-[52px] -translate-1/2 items-center justify-center bg-white transition-[scale,background-color] duration-300 ease-out group-hover:scale-125 hover:bg-[#f0f3ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raynx-blue motion-reduce:scale-none!"
                 >
                   <Image
                     src="/icons/play-blue.svg"

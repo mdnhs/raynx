@@ -5,6 +5,7 @@ import { CtaButton } from "@/components/site/cta-button"
 import { FeatureCard } from "@/components/site/feature-card"
 import { JobList } from "@/components/site/job-list"
 import { PageHero } from "@/components/site/page-hero"
+import { Parallax } from "@/components/site/parallax"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { Reveal } from "@/components/site/reveal-block"
 import { SectionBadge } from "@/components/site/section-badge"
@@ -113,7 +114,7 @@ export default function CareersPage() {
 
       <Reveal stagger className="grid grid-cols-2 gap-3 md:flex lg:gap-5">
         {COLLAGE.map(({ src, className, sizes }) => (
-          <div key={src} className={cn("relative", className)}>
+          <Parallax key={src} className={className}>
             <Image
               src={src}
               alt=""
@@ -122,7 +123,7 @@ export default function CareersPage() {
               loading="eager"
               className="object-cover"
             />
-          </div>
+          </Parallax>
         ))}
       </Reveal>
 

@@ -6,6 +6,7 @@ import { CtaButton } from "@/components/site/cta-button"
 import { FeatureCard } from "@/components/site/feature-card"
 import { ImpactStats } from "@/components/site/impact-stats"
 import { PageHero } from "@/components/site/page-hero"
+import { Parallax } from "@/components/site/parallax"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { Reveal } from "@/components/site/reveal-block"
 import { SectionBadge } from "@/components/site/section-badge"
@@ -109,7 +110,7 @@ export default function AboutPage() {
 
       <Reveal stagger className="grid grid-cols-2 gap-3 md:flex lg:gap-5">
         {COLLAGE.map(({ src, className, sizes }) => (
-          <div key={src} className={cn("relative", className)}>
+          <Parallax key={src} className={className}>
             <Image
               src={src}
               alt=""
@@ -118,7 +119,7 @@ export default function AboutPage() {
               loading="eager"
               className="object-cover"
             />
-          </div>
+          </Parallax>
         ))}
       </Reveal>
 
@@ -230,18 +231,22 @@ export default function AboutPage() {
             className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-6 lg:grid-cols-4 lg:gap-y-12"
           >
             {TEAM.map(({ name, role, photo }) => (
-              <li key={name} className="flex min-w-0 flex-col gap-5">
-                <div className="relative h-[220px] md:h-[340px]">
+              <li key={name} className="group flex min-w-0 flex-col gap-5">
+                <div className="relative h-[220px] overflow-hidden md:h-[340px]">
                   <Image
                     src={`/about/${photo}.jpg`}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 282px, 50vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-active:scale-110 motion-reduce:scale-none! motion-reduce:transition-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-raynx-gradient transition-[scale] duration-700 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                   />
                 </div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-display text-lg leading-[1.27] font-medium tracking-[-0.01em] md:text-[22px]">
+                <div className="flex flex-col gap-1 transition-[translate] duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:translate-none!">
+                  <h3 className="font-display text-lg leading-[1.27] font-medium tracking-[-0.01em] transition-colors duration-500 group-hover:text-raynx-blue md:text-[22px]">
                     {name}
                   </h3>
                   <p className="text-[15px] leading-[1.5] text-raynx-muted">

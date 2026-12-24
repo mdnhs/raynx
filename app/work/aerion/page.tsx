@@ -1,14 +1,17 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { ViewTransition } from "react"
 
 import { CaseResults } from "@/components/site/case-results"
 import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
 import { ProjectCard } from "@/components/site/featured-projects"
 import { PageHero } from "@/components/site/page-hero"
+import { Parallax } from "@/components/site/parallax"
+import { ReadingProgress } from "@/components/site/reading-progress"
 import { Reveal } from "@/components/site/reveal-block"
 import { SectionTitle } from "@/components/site/section-title"
-import { PROJECTS } from "@/lib/projects"
+import { coverName, PROJECTS } from "@/lib/projects"
 
 const INTRO =
   "How we redesigned a sustainable-investing platform and lifted activation by 52% in eight weeks."
@@ -67,6 +70,7 @@ const MORE = ["Fintech mobile app", "Crypto portfolio tracker"].flatMap(
 export default function AerionCaseStudyPage() {
   return (
     <main className="mt-3 flex flex-col gap-3 lg:mt-5 lg:gap-5 lg:px-5">
+      <ReadingProgress />
       <PageHero
         badge="Case study · FinTech"
         title="Aerion: growth that"
@@ -78,9 +82,9 @@ export default function AerionCaseStudyPage() {
           {FACTS.map((fact) => (
             <div
               key={fact.label}
-              className="flex min-w-0 flex-col gap-1.5 border-r border-b border-raynx-line px-4 py-5 lg:border-r-0 lg:border-l lg:px-7 lg:py-6"
+              className="group flex min-w-0 flex-col gap-1.5 border-r border-b border-raynx-line px-4 py-5 transition-colors duration-300 hover:bg-[#f0f3ff] lg:border-r-0 lg:border-l lg:px-7 lg:py-6"
             >
-              <dt className="text-xs leading-4 font-medium tracking-[0.04em] text-raynx-faint uppercase">
+              <dt className="text-xs leading-4 font-medium tracking-[0.04em] text-raynx-faint uppercase transition-colors duration-300 group-hover:text-raynx-blue">
                 {fact.label}
               </dt>
               <dd className="font-display text-lg leading-7 font-medium tracking-[-0.01em] lg:text-[22px]">
@@ -91,21 +95,22 @@ export default function AerionCaseStudyPage() {
         </dl>
       </PageHero>
 
-      <Reveal
-        delay={0.3}
-        duration={1}
-        margin="0px"
-        className="relative aspect-[4/3] w-full md:aspect-[2/1] xl:aspect-auto xl:h-[760px]"
+      <ViewTransition
+        name={coverName("/work/aerion")}
+        share="morph"
+        default="none"
       >
-        <Image
-          src="/hero/tower.png"
-          alt="Landing page for Aerion"
-          fill
-          loading="eager"
-          sizes="100vw"
-          className="object-cover"
-        />
-      </Reveal>
+        <Parallax className="aspect-[4/3] w-full md:aspect-[2/1] xl:aspect-auto xl:h-[760px]">
+          <Image
+            src="/hero/tower.png"
+            alt="Landing page for Aerion"
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover"
+          />
+        </Parallax>
+      </ViewTransition>
 
       <section aria-label="Results">
         <Reveal>
@@ -158,8 +163,8 @@ export default function AerionCaseStudyPage() {
             key={image.src}
             className={
               image.wide
-                ? "relative aspect-[4/3] md:col-span-2 md:aspect-[2/1] xl:aspect-auto xl:h-[640px]"
-                : "relative aspect-[4/3] xl:aspect-auto xl:h-[520px]"
+                ? "group relative aspect-[4/3] overflow-hidden md:col-span-2 md:aspect-[2/1] xl:aspect-auto xl:h-[640px]"
+                : "group relative aspect-[4/3] overflow-hidden xl:aspect-auto xl:h-[520px]"
             }
           >
             <Image
@@ -167,7 +172,7 @@ export default function AerionCaseStudyPage() {
               alt={image.alt}
               fill
               sizes={image.wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-              className="object-cover"
+              className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105 motion-reduce:scale-none!"
             />
           </li>
         ))}

@@ -6,6 +6,7 @@ import { FeatureCard } from "@/components/site/feature-card"
 import { PageHero } from "@/components/site/page-hero"
 import { PhaseList } from "@/components/site/phase-list"
 import { Reveal } from "@/components/site/reveal-block"
+import { RowGlide } from "@/components/site/row-glide"
 import { SectionTitle } from "@/components/site/section-title"
 
 export const metadata: Metadata = {
@@ -214,7 +215,8 @@ export default function ProcessPage() {
             </Reveal>
           </div>
 
-          <Reveal className="min-w-0 flex-1">
+          <Reveal className="relative isolate min-w-0 flex-1">
+            <RowGlide className="-z-10 bg-[#f0f3ff]" />
             <table className="w-full border-collapse text-left">
               <thead className="text-xs leading-4 tracking-[0.04em] text-raynx-faint uppercase">
                 <tr className="border-b border-raynx-line">
@@ -237,10 +239,14 @@ export default function ProcessPage() {
               </thead>
               <tbody className="text-sm leading-[1.5] text-raynx-muted md:text-base">
                 {TIMELINES.map(({ type, duration, price }) => (
-                  <tr key={type} className="border-b border-raynx-line">
+                  <tr
+                    key={type}
+                    data-row
+                    className="group border-b border-raynx-line transition-colors duration-300 hover:text-raynx-black"
+                  >
                     <th
                       scope="row"
-                      className="py-5 font-display text-lg leading-[1.27] font-medium tracking-[-0.01em] text-raynx-black md:py-7 md:text-[22px]"
+                      className="py-5 font-display text-lg leading-[1.27] font-medium tracking-[-0.01em] text-raynx-black transition-[color,translate] duration-300 group-hover:translate-x-3 group-hover:text-raynx-blue motion-reduce:translate-none! md:py-7 md:text-[22px]"
                     >
                       {type}
                     </th>

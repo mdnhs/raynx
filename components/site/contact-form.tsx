@@ -9,7 +9,7 @@ const SERVICES = ["Website", "Web App", "SaaS", "Mobile App", "MVP", "Branding"]
 const BUDGETS = ["< $2k", "$2–5k", "$5–10k", "$10–20k", "$20–50k", "$50k+"]
 
 const fieldClass =
-  "w-full bg-[#f4f4f4] px-4 text-[15px] placeholder:text-raynx-faint focus-visible:outline-2 focus-visible:outline-raynx-blue"
+  "w-full bg-[#f4f4f4] px-4 text-[15px] placeholder:text-raynx-faint focus-visible:outline-2 focus-visible:outline-raynx-blue transition-[background-color,box-shadow] duration-300 hover:bg-[#eeeef0] focus:bg-white focus:shadow-[0_10px_30px_-15px_rgb(46_91_255/0.45)]"
 
 function Field({
   label,
@@ -19,9 +19,15 @@ function Field({
   children: React.ReactNode
 }) {
   return (
-    <label className="flex flex-col gap-2 text-[13px] leading-[17px] font-medium">
+    <label className="group/field flex flex-col gap-2 text-[13px] leading-[17px] font-medium transition-colors duration-300 focus-within:text-raynx-blue">
       {label}
-      {children}
+      <span className="relative block text-raynx-black">
+        {children}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-raynx-gradient transition-[scale] duration-500 ease-out group-focus-within/field:scale-x-100 motion-reduce:transition-none"
+        />
+      </span>
     </label>
   )
 }
@@ -45,7 +51,7 @@ function Chips({
       </legend>
       <div className="clear-left flex flex-wrap gap-2">
         {options.map((option, i) => (
-          <label key={option} className="relative cursor-pointer">
+          <label key={option} className="group/chip relative cursor-pointer">
             <input
               type={type}
               name={name}
@@ -53,7 +59,7 @@ function Chips({
               defaultChecked={i === 0}
               className="peer sr-only"
             />
-            <span className="block bg-[#f4f4f4] px-3.5 py-[9px] text-[13px] leading-[17px] font-medium transition-colors peer-checked:bg-raynx-blue peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-raynx-blue motion-reduce:transition-none">
+            <span className="block bg-[#f4f4f4] px-3.5 py-[9px] text-[13px] leading-[17px] font-medium transition-[color,background-color,translate] duration-300 group-hover/chip:-translate-y-0.5 group-hover/chip:bg-raynx-line peer-checked:bg-raynx-blue peer-checked:text-white peer-checked:group-hover/chip:bg-raynx-blue peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-raynx-blue motion-reduce:translate-none! motion-reduce:transition-none">
               {option}
             </span>
           </label>
