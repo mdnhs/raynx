@@ -3,6 +3,7 @@
 import { MotionConfig, motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { CtaButton } from "@/components/site/cta-button"
@@ -21,10 +22,30 @@ const LINKS = [
 ]
 
 const LINK_CLASS =
-  "flex items-center gap-1 text-base leading-none font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
+  "flex items-center gap-1 text-base leading-none font-medium whitespace-nowrap transition-colors duration-300 hover:text-raynx-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
 
 // The navbar's button alone is rounded; its arrow box is the last child.
 const ROUNDED_CTA = "overflow-clip rounded-[14px] *:last:rounded-[8px]"
+
+// A link stays highlighted on its own page and the pages under it.
+function useActive(href: string) {
+  const path = usePathname()
+  return href === "/" ? path === "/" : `${path}/`.startsWith(`${href}/`)
+}
+
+// The arrow takes the colour of its label, and turns over while its menu is
+// open. The file is used as a mask so that it can be coloured.
+function Chevron({ open = false }: { open?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "block size-4 shrink-0 bg-current mask-[url(/icons/chevron-down.svg)] transition-transform duration-300 ease-out motion-reduce:transition-none",
+        open && "rotate-180"
+      )}
+    />
+  )
+}
 
 function NavLink({
   label,
@@ -33,12 +54,16 @@ function NavLink({
   className,
   onClick,
 }: (typeof LINKS)[number] & { className?: string; onClick?: () => void }) {
+  const active = useActive(href)
   return (
-    <Link href={href} onClick={onClick} className={cn(LINK_CLASS, className)}>
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={cn(LINK_CLASS, active && "text-raynx-blue", className)}
+    >
       {label}
-      {hasMenu && (
-        <Image src="/icons/chevron-down.svg" alt="" width={16} height={16} />
-      )}
+      {hasMenu && <Chevron />}
     </Link>
   )
 }
@@ -120,15 +145,21 @@ function MenuLink({
   open: boolean
   setOpen: (open: boolean) => void
 }) {
+  const active = useActive(href)
   return (
     <div
-      className="flex items-center gap-1"
+      // Colours the label and arrow together, whichever is hovered.
+      className={cn(
+        "flex items-center gap-1 transition-colors duration-300 hover:text-raynx-blue",
+        (open || active) && "text-raynx-blue"
+      )}
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
     >
       <Link
         href={href}
         onClick={() => setOpen(false)}
-        className={cn(LINK_CLASS, open && "text-raynx-blue")}
+        aria-current={active ? "page" : undefined}
+        className={LINK_CLASS}
       >
         {label}
       </Link>
@@ -152,7 +183,7 @@ function MenuLink({
         }}
         className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raynx-blue"
       >
-        <Image src="/icons/chevron-down.svg" alt="" width={16} height={16} />
+        <Chevron open={open} />
       </button>
     </div>
   )
