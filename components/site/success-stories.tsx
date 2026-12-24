@@ -2,11 +2,16 @@
 
 import { useInView, useReducedMotion } from "motion/react"
 import Image from "next/image"
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { Reveal } from "@/components/site/reveal-block"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
+import {
+  useAutoplay,
+  VideoChip,
+  VideoPlayerBar,
+} from "@/components/site/video-player"
 import { cn } from "@/lib/utils"
 
 // `photo` and `avatar` are the cut-out's box in Figma pixels, relative to the
@@ -16,6 +21,7 @@ const stories = [
     name: "Sarah Mitchell",
     role: "Founder, SaaS startup",
     image: "sarah",
+    seconds: 45,
     tint: "bg-[#dce5ff]",
     photo: { left: -146, top: 76, width: 681, height: 454 },
     avatar: { left: -56, top: 3, width: 153, height: 102 },
@@ -24,6 +30,7 @@ const stories = [
     name: "Daniel Reyes",
     role: "CEO, FinTech",
     image: "daniel",
+    seconds: 38,
     tint: "bg-[#ffe2cf]",
     photo: { left: -176, top: 37, width: 740, height: 493 },
     avatar: { left: -62, top: -6, width: 167, height: 111 },
@@ -32,6 +39,7 @@ const stories = [
     name: "James Walker",
     role: "COO, HealthTech",
     image: "james",
+    seconds: 52,
     tint: "bg-[#e7dcff]",
     photo: { left: -316, top: 71, width: 689, height: 459 },
     avatar: { left: -94, top: 2, width: 155, height: 103 },
@@ -40,6 +48,7 @@ const stories = [
     name: "Emily Carter",
     role: "Product Lead, EdTech",
     image: "emily",
+    seconds: 41,
     tint: "bg-[#dce5ff]",
     photo: { left: -180, top: 24, width: 759, height: 506 },
     avatar: { left: -63, top: -9, width: 171, height: 114 },
@@ -59,6 +68,9 @@ export function SuccessStories() {
   const touching = useRef(false)
   const inView = useInView(section, { amount: 0.4 })
   const reduceMotion = useReducedMotion()
+  // The card whose player is open, and whether the visitor paused it.
+  const [active, setActive] = useState(stories[0].name)
+  const [playing, setPaused] = useAutoplay()
 
   // Scroll positions that put a card on the content's left edge, capped at the
   // end of the track.
@@ -156,7 +168,7 @@ export function SuccessStories() {
             />
           </RevealHeading>
         </div>
-        <div className="flex gap-2">
+        <Reveal delay={0.15} className="flex gap-2">
           <button
             type="button"
             aria-label="Previous story"
@@ -178,7 +190,7 @@ export function SuccessStories() {
               height={18}
             />
           </button>
-        </div>
+        </Reveal>
       </div>
 
       <Reveal y={40} duration={0.9}>
@@ -188,6 +200,8 @@ export function SuccessStories() {
           aria-label="Client stories"
           onPointerDown={(event) => {
             if (event.pointerType !== "mouse" || event.button !== 0) return
+            // Capturing the pointer would swallow clicks on the players.
+            if ((event.target as Element).closest("button")) return
             event.currentTarget.setPointerCapture(event.pointerId)
             drag.current = {
               x: event.clientX,
@@ -228,18 +242,36 @@ export function SuccessStories() {
                   height: `${(story.photo.height / 520) * 100}%`,
                 }}
               />
-              {/* Decorative until there are story videos to play. */}
-              <span
-                aria-hidden="true"
-                className="absolute top-1/2 left-1/2 flex size-[52px] -translate-1/2 items-center justify-center bg-white"
-              >
-                <Image
-                  src="/icons/play-blue.svg"
-                  alt=""
-                  width={18}
-                  height={18}
+              <VideoChip className="absolute top-3 left-3">
+                {story.name === active && playing
+                  ? "Now playing"
+                  : `0:${story.seconds}`}
+              </VideoChip>
+              {story.name === active ? (
+                <VideoPlayerBar
+                  duration={story.seconds}
+                  playing={playing}
+                  onToggle={() => setPaused(playing)}
+                  className="absolute inset-x-3 bottom-[88px]"
                 />
-              </span>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`Play ${story.name}’s story`}
+                  onClick={() => {
+                    setActive(story.name)
+                    setPaused(false)
+                  }}
+                  className="absolute top-1/2 left-1/2 flex size-[52px] -translate-1/2 items-center justify-center bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raynx-blue"
+                >
+                  <Image
+                    src="/icons/play-blue.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                  />
+                </button>
+              )}
               <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 bg-white p-3.5">
                 <span
                   aria-hidden="true"

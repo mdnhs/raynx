@@ -45,20 +45,24 @@ const PROJECTS = [
   },
 ]
 
-// Figma "Project Card", node 224:965.
-function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
+// Figma "Project Card", node 224:965; hover state node 378:4928.
+export function ProjectCard({
+  project,
+}: {
+  project: (typeof PROJECTS)[number]
+}) {
   return (
     <Link
       href="/work"
-      className="flex flex-col gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
+      className="group flex flex-col gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
     >
-      <div className="relative aspect-[588/440]">
+      <div className="relative aspect-[588/440] overflow-clip">
         <Image
           src={project.image}
           alt={project.alt}
           fill
           sizes="(min-width: 1240px) 588px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.1628] group-focus-visible:scale-[1.1628] motion-reduce:transform-none! motion-reduce:transition-none"
         />
       </div>
       <div className="flex items-center gap-4 sm:gap-6">
@@ -77,13 +81,20 @@ function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
             {project.name}
           </h3>
         </div>
-        <span className="flex size-13 shrink-0 items-center justify-center bg-white inset-ring inset-ring-raynx-line sm:size-16">
+        <span className="grid size-13 shrink-0 place-items-center bg-white inset-ring inset-ring-raynx-line transition-colors duration-300 group-hover:bg-raynx-blue group-focus-visible:bg-raynx-blue sm:size-16">
           <Image
             src="/icons/arrow-up-right-blue.svg"
             alt=""
             width={18}
             height={18}
-            className="-rotate-45"
+            className="-rotate-45 transition-opacity duration-300 [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0"
+          />
+          <Image
+            src="/icons/arrow-up-right-white-thin.svg"
+            alt=""
+            width={18}
+            height={18}
+            className="-rotate-45 opacity-0 transition-opacity duration-300 [grid-area:1/1] group-hover:opacity-100 group-focus-visible:opacity-100"
           />
         </span>
       </div>
@@ -103,12 +114,14 @@ export function FeaturedProjects() {
           <SectionBadge>Featured projects</SectionBadge>
           <RevealHeading
             id="projects-title"
+            by="ghost"
             className="max-w-[820px] font-display text-[length:clamp(2rem,3.9vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.03em] xl:leading-[60px]"
           >
-            <RevealWords text="Some of our favorite" className="block" />
+            <RevealWords text="Some of our favorite" ghost className="block" />
             <RevealWords
               text="recent builds."
               gradient
+              ghost
               className="block w-fit"
             />
           </RevealHeading>

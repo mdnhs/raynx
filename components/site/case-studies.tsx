@@ -11,6 +11,11 @@ import { ArrowButton, CtaButton } from "@/components/site/cta-button"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
 import { StatValue } from "@/components/site/stat-value"
+import {
+  useAutoplay,
+  VideoChip,
+  VideoPlayerBar,
+} from "@/components/site/video-player"
 import { cn } from "@/lib/utils"
 
 const CASES = [
@@ -164,6 +169,7 @@ function CasePanel({
 }) {
   // Only the SaaS frame uses the boxed-arrow button.
   const ReadButton = boxedButton ? CtaButton : ArrowButton
+  const [playing, setPaused] = useAutoplay()
   return (
     <motion.div
       initial={play ? "hidden" : false}
@@ -171,13 +177,24 @@ function CasePanel({
       // The panel's grid lays out the picture and the words directly.
       className="contents"
     >
-      <CaseImage
-        image={item.image}
-        previous={previous?.image}
-        accent={item.accent}
-        direction={direction}
-        play={play}
-      />
+      <div className="relative grid min-w-0">
+        <CaseImage
+          image={item.image}
+          previous={previous?.image}
+          accent={item.accent}
+          direction={direction}
+          play={play}
+        />
+        <VideoChip className="pointer-events-none absolute top-5 left-5">
+          6 sec trailer
+        </VideoChip>
+        <VideoPlayerBar
+          duration={6}
+          playing={playing}
+          onToggle={() => setPaused(playing)}
+          className="absolute inset-x-5 bottom-5"
+        />
+      </div>
 
       <motion.div
         variants={STORY}

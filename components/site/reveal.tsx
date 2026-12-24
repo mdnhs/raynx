@@ -7,10 +7,13 @@ import { cn } from "@/lib/utils"
 
 // Heading text rises out of a mask, as on iboxlab.com: "word" staggers every
 // word on load (their hero), "line" moves each rendered line together when the
-// heading scrolls into view (their section titles).
+// heading scrolls into view (their section titles). "ghost" is Figma's
+// "Recent builds" heading (node 378:4911): the words wait in faint grey and fill
+// in one by one, in place.
 const TIMING = {
   word: { duration: 0.9, delay: 0.15, stagger: 0.045 },
   line: { duration: 1.1, delay: 0, stagger: 0.09 },
+  ghost: { duration: 0.5, delay: 0.1, stagger: 0.18 },
 }
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 // Far enough to clear the mask's padding.
@@ -65,10 +68,10 @@ export function RevealHeading({
     const running = words.map((word, i) =>
       animate(
         word,
-        { y: [HIDDEN, "0%"] },
+        by === "ghost" ? { opacity: [0, 1] } : { y: [HIDDEN, "0%"] },
         {
           duration,
-          delay: delay + stagger * (by === "word" ? i : lines.indexOf(tops[i])),
+          delay: delay + stagger * (by === "line" ? lines.indexOf(tops[i]) : i),
           ease: EXPO_OUT,
         }
       )
@@ -82,10 +85,13 @@ export function RevealHeading({
 export function RevealWords({
   text,
   gradient = false,
+  ghost = false,
   className,
 }: {
   text: string
   gradient?: boolean
+  /** For a heading with `by="ghost"`. */
+  ghost?: boolean
   className?: string
 }) {
   return (
@@ -93,19 +99,42 @@ export function RevealWords({
       {text.split(" ").map((word, i) => (
         <Fragment key={i}>
           {i > 0 && " "}
-          <span className="-mx-[0.1em] -my-[0.15em] inline-block overflow-clip px-[0.1em] py-[0.15em] align-top">
-            <span
-              data-word
-              style={{ transform: `translateY(${HIDDEN})` }}
-              className={cn(
-                "inline-block motion-reduce:transform-none! [@media(scripting:none)]:transform-none!",
-                gradient &&
-                  "-mx-[0.03em] bg-raynx-gradient bg-clip-text px-[0.03em] text-transparent"
-              )}
-            >
-              {word}
+          {ghost ? (
+            // Stacked in one grid cell, which unlike `relative` leaves the
+            // offsets that align the gradient alone.
+            <span className="inline-grid align-top">
+              <span
+                aria-hidden="true"
+                className="text-raynx-black/12 [grid-area:1/1]"
+              >
+                {word}
+              </span>
+              <span
+                data-word
+                style={{ opacity: 0 }}
+                className={cn(
+                  "[grid-area:1/1] motion-reduce:opacity-100! [@media(scripting:none)]:opacity-100!",
+                  gradient && "bg-raynx-gradient bg-clip-text text-transparent"
+                )}
+              >
+                {word}
+              </span>
             </span>
-          </span>
+          ) : (
+            <span className="-mx-[0.1em] -my-[0.15em] inline-block overflow-clip px-[0.1em] py-[0.15em] align-top">
+              <span
+                data-word
+                style={{ transform: `translateY(${HIDDEN})` }}
+                className={cn(
+                  "inline-block motion-reduce:transform-none! [@media(scripting:none)]:transform-none!",
+                  gradient &&
+                    "-mx-[0.03em] bg-raynx-gradient bg-clip-text px-[0.03em] text-transparent"
+                )}
+              >
+                {word}
+              </span>
+            </span>
+          )}
         </Fragment>
       ))}
     </span>

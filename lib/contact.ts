@@ -1,4 +1,5 @@
 export const CONTACT_EMAIL = "hello@raynx.com"
+export const CAREERS_EMAIL = "careers@raynx.com"
 
 // Digits only, with country code. Until it is set, the WhatsApp button falls
 // back to email.

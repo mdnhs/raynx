@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/site/reveal-block"
+import { ColorShade } from "@/components/site/color-shade"
 import { CtaButton } from "@/components/site/cta-button"
 import { GridBackdrop } from "@/components/site/grid-backdrop"
 import { MarqueeRow } from "@/components/site/marquee"
@@ -19,7 +20,7 @@ const BOTTOM_ROW = [
   { src: "/hero/supplements.png", alt: "Supplement store interface" },
 ]
 
-// Figma "Hero / 01 — Auto-scroll marquee", node 238:1611.
+// Figma "Hero / V2 — color shade", node 375:4408.
 export function Hero() {
   return (
     <section
@@ -27,6 +28,8 @@ export function Hero() {
       className="relative flex flex-col items-center gap-12 pt-14 pb-16 lg:gap-[72px] lg:pt-24 lg:pb-[120px]"
     >
       <GridBackdrop sparkle className="h-[660px] lg:-inset-x-5" />
+      {/* Starts at the very top of the page, behind the navbar. */}
+      <ColorShade className="absolute -inset-x-3 -top-[100px] lg:-inset-x-5 lg:-top-[124px]" />
 
       <div className="relative flex w-full flex-col items-center gap-8 px-5 text-center">
         <div className="flex flex-col items-center gap-4">

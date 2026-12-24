@@ -73,7 +73,9 @@ export function Reveal({
   margin,
   ...props
 }: RevealOptions &
-  React.HTMLAttributes<HTMLElement> & { as?: "div" | "p" | "ul" }) {
+  React.HTMLAttributes<HTMLElement> & {
+    as?: "div" | "p" | "ul" | "ol" | "article"
+  }) {
   const ref = useRef<HTMLElement>(null)
   useReveal(ref, { stagger, y, delay, duration, margin })
   const Tag = as as "div"

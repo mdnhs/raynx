@@ -127,6 +127,34 @@
   --color-raynx-peach: #ff8a4c;
 
   --animate-marquee: marquee 40s linear infinite;
+  --animate-drift: drift 8s ease-in-out infinite alternate;
+  --animate-logo-wordmark: logo-wordmark 6.2s cubic-bezier(0.65, 0, 0.35, 1)
+    infinite;
+
+  @keyframes drift {
+    to {
+      translate: var(--drift-x) var(--drift-y);
+    }
+  }
+
+  /* Figma "Logo / Animated": mark only (0.6s), then the full logo (4s). The
+     design's half-way step is passed through without stopping. The left clip
+     tracks the slide, so the wordmark emerges from the edge of the mark. */
+  @keyframes logo-wordmark {
+    0%,
+    9.68%,
+    100% {
+      opacity: 0;
+      translate: -16.33% 0;
+      clip-path: inset(0 0 0 36%);
+    }
+    24.19%,
+    88.71% {
+      opacity: 1;
+      translate: 0 0;
+      clip-path: inset(0 0 0 19.67%);
+    }
+  }
 
   @keyframes marquee {
     to {

@@ -137,7 +137,7 @@ export function MarqueeRow({
               {tiles.map((tile) => (
                 <li
                   key={tile.src}
-                  className="group relative h-[210px] w-[280px] overflow-clip lg:h-[315px] lg:w-[420px]"
+                  className="group relative h-[210px] w-[280px] overflow-clip rounded-[20px] lg:h-[315px] lg:w-[420px] lg:rounded-[28px]"
                 >
                   <Image
                     src={tile.src}

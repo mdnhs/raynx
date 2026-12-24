@@ -6,18 +6,24 @@ import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
 import { cn } from "@/lib/utils"
 
-const PHOTOS = [220, 340, 260, 340, 260, 340, 220].map((width, i) => ({
-  src: `/team/${i + 1}.jpg`,
-  width,
-}))
+// Frame sizes as drawn, tallest in the middle.
+const PHOTOS = [
+  [264, 300],
+  [408, 400],
+  [312, 340],
+  [408, 420],
+  [312, 340],
+  [408, 400],
+  [264, 300],
+].map(([width, height], i) => ({ src: `/team/${i + 1}.jpg`, width, height }))
 
 // The animation shifts by one of the three in-flow copies. A fourth hangs off
 // the end, outside the track's width, so very wide screens never see a gap.
-// The strip starts with the second copy centred, as drawn: one copy is 2092px
-// including its last gap.
+// The strip starts with the second copy centred, as drawn: one copy is 2516px
+// including its last gap. Below `lg` everything is drawn at 60%.
 const COPIES = [0, 1, 2, 3]
 
-// Figma "Culture", node 224:1080.
+// Figma "Culture", node 375:4994.
 export function Culture() {
   return (
     <section
@@ -40,22 +46,25 @@ export function Culture() {
       </div>
 
       <div className="w-full overflow-clip">
-        <div className="ml-[calc(50%-3130px)] w-max">
+        <div className="ml-[calc(50%-3764px*var(--scale))] w-max [--scale:0.6] lg:[--scale:1]">
           <div className="relative flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
             {COPIES.map((copy) => (
               <ul
                 key={copy}
                 aria-hidden={copy !== 1 || undefined}
                 className={cn(
-                  "flex gap-4 pr-4",
+                  "flex items-center gap-[calc(20px*var(--scale))] pr-[calc(20px*var(--scale))]",
                   copy === 3 && "absolute left-full"
                 )}
               >
                 {PHOTOS.map((photo) => (
                   <li
                     key={photo.src}
-                    className="relative h-60"
-                    style={{ width: photo.width }}
+                    className="relative"
+                    style={{
+                      width: `calc(${photo.width}px * var(--scale))`,
+                      height: `calc(${photo.height}px * var(--scale))`,
+                    }}
                   >
                     <Image
                       src={photo.src}

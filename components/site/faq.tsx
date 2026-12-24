@@ -43,7 +43,12 @@ const FAQS = [
 ]
 
 // Figma "FAQ", node 224:1095.
-export function Faq() {
+export function Faq({
+  askHref = "#contact",
+}: {
+  /** Where "Ask a question" goes; pages without a form point elsewhere. */
+  askHref?: string
+}) {
   return (
     <section aria-labelledby="faq-title" className="bg-white">
       <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-16 lg:grid-cols-[minmax(0,420fr)_minmax(0,684fr)] lg:gap-16 lg:py-[120px] xl:gap-24">
@@ -67,7 +72,7 @@ export function Faq() {
             answer? Talk to us directly.
           </Reveal>
           <Reveal className="pt-3" delay={0.25}>
-            <CtaButton href="#contact">Ask a question</CtaButton>
+            <CtaButton href={askHref}>Ask a question</CtaButton>
           </Reveal>
         </div>
 

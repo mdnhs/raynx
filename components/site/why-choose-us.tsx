@@ -2,133 +2,79 @@ import Image from "next/image"
 
 import { Reveal } from "@/components/site/reveal-block"
 import { CtaButton } from "@/components/site/cta-button"
-import { GridBackdrop } from "@/components/site/grid-backdrop"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
-import { cn } from "@/lib/utils"
 
-const rows = [
+const STRENGTHS = [
+  ["Speed", "Fast turnaround from kickoff to launch"],
+  ["Flexibility", "Flexible engagement that adapts with you"],
+  ["Quality", "Expert-driven and committed to quality"],
+  ["Scalability", "Scale the team up or down as you grow"],
+  ["Affordability", "Agency-level work without in-house costs"],
+]
+
+const ALTERNATIVES = [
   {
-    criterion: "Speed",
-    usual: "Slow hiring and long timelines",
-    raynx: "Fast turnaround from kickoff to launch",
+    title: "Why not an in-house team?",
+    icon: "in-house-team",
+    drawback:
+      "Full control, but slow to hire, expensive to keep, and hard to scale up or down.",
+    answer: "With Raynx: scale up or down as you grow",
   },
   {
-    criterion: "Flexibility",
-    usual: "Rigid contracts and fixed scopes",
-    raynx: "Flexible engagement that adapts with you",
+    title: "Why not freelancers?",
+    icon: "freelancers",
+    drawback:
+      "Affordable for small tasks, but inconsistent quality and limited availability.",
+    answer: "With Raynx: one expert team, start to finish",
   },
   {
-    criterion: "Quality",
-    usual: "Inconsistent, hit-or-miss output",
-    raynx: "Expert-driven and committed to quality",
-  },
-  {
-    criterion: "Scalability",
-    usual: "Hard to scale up or down",
-    raynx: "Scale the team up or down as you grow",
-  },
-  {
-    criterion: "Affordability",
-    usual: "Expensive to keep, or premium pricing",
-    raynx: "Agency-level work without in-house costs",
+    title: "Why not other agencies?",
+    icon: "other-agencies",
+    drawback:
+      "Polished output, but long timelines, rigid contracts and premium pricing.",
+    answer: "With Raynx: fast turnaround, flexible engagement",
   },
 ]
 
-function Panel({ side }: { side: "usual" | "raynx" }) {
-  const brand = side === "raynx"
+function RaynxPanel() {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-8 px-4 py-8 sm:p-12 lg:px-10 xl:px-14",
-        brand ? "bg-raynx-blue text-white" : "border border-[#ededed] bg-white"
-      )}
-    >
+    <div className="flex flex-col gap-8 bg-raynx-blue px-4 py-8 text-white sm:p-12 xl:px-14">
       <div className="flex items-center gap-3 sm:gap-4">
-        {brand ? (
-          <Image
-            src="/why/raynx-mark.svg"
-            alt=""
-            width={48}
-            height={48}
-            className="size-10 sm:size-12"
-          />
-        ) : (
-          <span className="flex size-10 shrink-0 items-center justify-center bg-[#e4e4e4] sm:size-12">
-            <Image src="/why/in-house-team.svg" alt="" width={24} height={24} />
-          </span>
-        )}
+        <Image
+          src="/why/raynx-mark.svg"
+          alt=""
+          width={48}
+          height={48}
+          className="size-10 sm:size-12"
+        />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3
-            className={cn(
-              "font-display text-lg leading-[29px] font-medium tracking-[-0.02em] sm:text-2xl",
-              !brand && "text-[#3a3a3a]"
-            )}
-          >
-            {brand ? "The Raynx way" : "The usual way"}
+          <h3 className="font-display text-lg leading-[29px] font-medium tracking-[-0.02em] sm:text-2xl">
+            Why Raynx?
           </h3>
-          <p
-            className={cn(
-              "text-[13px] leading-[17px]",
-              brand ? "text-white/70" : "text-raynx-muted"
-            )}
-          >
-            {brand
-              ? "One expert team, start to finish"
-              : "In-house teams, freelancers & other agencies"}
+          <p className="text-[13px] leading-[17px] text-white/70">
+            One expert team, start to finish
           </p>
         </div>
-        <p
-          className={cn(
-            "shrink-0 px-2 py-1.5 text-xs leading-4 font-medium tracking-[0.48px] sm:px-2.5",
-            brand ? "bg-white text-raynx-blue" : "bg-[#f4f4f4] text-raynx-muted"
-          )}
-        >
-          {brand ? "5 / 5" : "0 / 5"}
+        <p className="shrink-0 bg-white px-2.5 py-1.5 text-xs leading-4 font-medium tracking-[0.48px] text-raynx-blue">
+          5 / 5
         </p>
       </div>
 
-      <ul
-        className={cn(
-          "divide-y border-y",
-          brand
-            ? "divide-white/[0.18] border-white/[0.18]"
-            : "divide-[#ededed] border-[#ededed]"
-        )}
-      >
-        {rows.map((row) => (
-          <li key={row.criterion} className="flex items-center gap-4 py-4">
+      <ul className="divide-y divide-white/[0.18] border-y border-white/[0.18]">
+        {STRENGTHS.map(([criterion, strength]) => (
+          <li key={criterion} className="flex items-center gap-4 py-4">
             <span
               aria-hidden="true"
-              className={cn(
-                "flex size-9 shrink-0 items-center justify-center",
-                brand ? "bg-white" : "bg-[#e6e6e6]"
-              )}
+              className="flex size-9 shrink-0 items-center justify-center bg-white"
             >
-              <Image
-                src={brand ? "/why/check-blue.svg" : "/why/cross.svg"}
-                alt=""
-                width={18}
-                height={18}
-              />
+              <Image src="/why/check.svg" alt="" width={18} height={18} />
             </span>
             <div className="flex flex-col gap-0.5">
-              <p
-                className={cn(
-                  "text-[11px] leading-[14px] font-medium tracking-[0.66px] uppercase",
-                  brand ? "text-white/60" : "text-raynx-faint"
-                )}
-              >
-                {row.criterion}
+              <p className="text-[11px] leading-[14px] font-medium tracking-[0.66px] text-white/60 uppercase">
+                {criterion}
               </p>
-              <p
-                className={cn(
-                  "text-base leading-[21px]",
-                  brand ? "font-medium" : "text-raynx-muted"
-                )}
-              >
-                {row[side]}
-              </p>
+              <p className="text-base leading-[21px] font-medium">{strength}</p>
             </div>
           </li>
         ))}
@@ -137,16 +83,11 @@ function Panel({ side }: { side: "usual" | "raynx" }) {
   )
 }
 
-// Figma "Why Choose Us", node 270:1855.
+// Figma "Why Raynx / V2", node 375:4920.
 export function WhyChooseUs() {
   return (
-    <section
-      aria-labelledby="why-title"
-      className="relative overflow-clip bg-white"
-    >
-      <GridBackdrop className="h-full lg:h-[1165px]" />
-
-      <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center gap-10 px-5 py-16 lg:gap-16 lg:py-[120px]">
+    <section aria-labelledby="why-title" className="bg-white">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-col items-center gap-10 px-5 py-16 lg:gap-16 lg:py-[120px]">
         <div className="flex flex-col items-center gap-4 text-center">
           <SectionBadge>Why choose us</SectionBadge>
           <RevealHeading
@@ -162,20 +103,36 @@ export function WhyChooseUs() {
           </RevealHeading>
         </div>
 
-        <Reveal
-          stagger
-          className="relative grid w-full drop-shadow-[0_24px_30px_rgba(0,0,0,0.06)] lg:grid-cols-2"
-        >
-          <Panel side="usual" />
-          <div
-            aria-hidden="true"
-            className="relative z-10 h-0 lg:absolute lg:top-[calc(50%+0.5px)] lg:left-1/2 lg:w-0"
-          >
-            <span className="absolute top-0 left-1/2 flex size-16 -translate-1/2 items-center justify-center border-6 border-[#f7f7f7] bg-raynx-black font-display text-xl leading-6 font-medium text-white">
-              VS
-            </span>
-          </div>
-          <Panel side="raynx" />
+        <Reveal stagger className="grid w-full gap-5 lg:grid-cols-2">
+          <RaynxPanel />
+          <ul className="grid auto-rows-fr gap-5">
+            {ALTERNATIVES.map((item) => (
+              <li
+                key={item.title}
+                className="flex flex-col items-start justify-center gap-5 bg-[#f4f4f4] px-5 py-6 sm:flex-row sm:items-center sm:justify-start sm:px-7"
+              >
+                <span className="flex size-16 shrink-0 items-center justify-center bg-[#e4e4e4]">
+                  <Image
+                    src={`/why/${item.icon}.svg`}
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                </span>
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <h3 className="font-display text-[22px] leading-7 font-medium tracking-[-0.01em]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-[23px] text-raynx-muted">
+                    {item.drawback}
+                  </p>
+                  <p className="text-[13px] leading-5 font-medium text-raynx-blue">
+                    {item.answer}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal stagger className="flex flex-wrap justify-center gap-3">

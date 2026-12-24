@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google"
 import { ReactLenis } from "lenis/react"
 
+import { Footer } from "@/components/site/footer"
+import { Navbar } from "@/components/site/navbar"
 import "lenis/dist/lenis.css"
 import "./globals.css"
 import { cn } from "@/lib/utils"
@@ -46,7 +48,15 @@ export default function RootLayout({
           root
           options={{ autoRaf: true, anchors: true, allowNestedScroll: true }}
         />
-        {children}
+        <div className="min-h-svh overflow-x-clip pt-3 pb-3 lg:pt-5 lg:pb-5">
+          <div className="sticky top-3 z-50 mx-auto w-full max-w-[1440px] lg:top-5 lg:px-5">
+            <Navbar />
+          </div>
+          {children}
+          <div className="mt-3 lg:mt-5 lg:px-5">
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   )

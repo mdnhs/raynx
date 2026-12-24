@@ -1,11 +1,14 @@
 "use client"
 
-import { motion } from "motion/react"
+import { MotionConfig, motion } from "motion/react"
 import Image from "next/image"
 import Link from "next/link"
-import { useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { CtaButton } from "@/components/site/cta-button"
+import { PANEL } from "@/components/site/menu-panel"
+import { ServicesMenu } from "@/components/site/services-menu"
+import { WorkMenu } from "@/components/site/work-menu"
 import { cn } from "@/lib/utils"
 
 const LINKS = [
@@ -19,6 +22,9 @@ const LINKS = [
 
 const LINK_CLASS =
   "flex items-center gap-1 text-base leading-none font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
+
+// The navbar's button alone is rounded; its arrow box is the last child.
+const ROUNDED_CTA = "overflow-clip rounded-[14px] *:last:rounded-[8px]"
 
 function NavLink({
   label,
@@ -37,14 +43,12 @@ function NavLink({
   )
 }
 
-// Load-in as on iboxlab.com: the logo mark spins up, the wordmark wipes open and
-// everything else rises out of a blur, one after another.
+// Load-in as on iboxlab.com: the links and buttons rise out of a blur, one after
+// another.
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
-// The mark spans the first 28.9 of the lockup's 146.6 units.
-const MARK_CENTER = 0.098
 // Shows the resting state outright without motion or without scripts.
 const NO_INTRO =
-  "motion-reduce:transform-none! motion-reduce:opacity-100! motion-reduce:filter-none! motion-reduce:[clip-path:none]! [@media(scripting:none)]:transform-none! [@media(scripting:none)]:opacity-100! [@media(scripting:none)]:filter-none! [@media(scripting:none)]:[clip-path:none]!"
+  "motion-reduce:transform-none! motion-reduce:opacity-100! motion-reduce:filter-none! [@media(scripting:none)]:transform-none! [@media(scripting:none)]:opacity-100! [@media(scripting:none)]:filter-none!"
 
 function Intro({
   delay,
@@ -72,146 +76,272 @@ function Intro({
   )
 }
 
-// The lockup in two stacked layers, so each part can arrive on its own.
+// The lockup in two stacked layers: the mark stays put while the wordmark
+// slides out of it, on a loop.
 function Logo() {
-  const layer = (part: "mark" | "wordmark") => (
+  const layer = (part: "mark" | "wordmark", className?: string) => (
     <Image
       src={`/brand/raynx-${part}-black.svg`}
       alt=""
       width={146.631}
       height={40.906}
       preload
-      className="size-full"
+      className={cn("absolute inset-0 size-full", className)}
     />
   )
   return (
     <span className="relative block aspect-[146.631/40.906] w-[118px] lg:w-[146.631px]">
-      <motion.span
-        initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 0.7, ease: EXPO_OUT }}
-        // Spins about the middle of the mark, not of the whole lockup.
-        style={{ originX: MARK_CENTER }}
-        className={cn("absolute inset-0", NO_INTRO)}
-      >
-        {layer("mark")}
-      </motion.span>
-      <motion.span
-        initial={{ opacity: 0, x: -8, clipPath: "inset(0% 75% 0% 25%)" }}
-        animate={{ opacity: 1, x: 0, clipPath: "inset(0% 0% 0% 0%)" }}
-        transition={{ duration: 0.7, delay: 0.1, ease: EXPO_OUT }}
-        className={cn("absolute inset-0", NO_INTRO)}
-      >
-        {layer("wordmark")}
-      </motion.span>
+      {layer(
+        "wordmark",
+        "animate-logo-wordmark will-change-transform motion-reduce:animate-none"
+      )}
+      {layer("mark")}
     </span>
   )
 }
 
-function subscribeToScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true })
-  return () => window.removeEventListener("scroll", onChange)
-}
+const MENUS = [
+  { label: "Services", id: "services-menu", Panel: ServicesMenu },
+  { label: "Work", id: "work-menu", Panel: WorkMenu },
+]
 
-// True once the page has moved, when the bar floats over other content.
-function useScrolled() {
-  return useSyncExternalStore(
-    subscribeToScroll,
-    () => window.scrollY > 8,
-    () => false
+// Opens a mega menu on hover (Figma nodes 320:4200 and 320:4336). The label
+// stays a plain link; the chevron is the control for touch and keyboard.
+function MenuLink({
+  label,
+  href,
+  id,
+  open,
+  setOpen,
+}: {
+  label: string
+  href: string
+  id: string
+  open: boolean
+  setOpen: (open: boolean) => void
+}) {
+  return (
+    <div
+      className="flex items-center gap-1"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+    >
+      <Link
+        href={href}
+        onClick={() => setOpen(false)}
+        className={cn(LINK_CLASS, open && "text-raynx-blue")}
+      >
+        {label}
+      </Link>
+      <button
+        type="button"
+        aria-label={`${label} menu`}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={(e) => {
+          const pointer = (e.nativeEvent as PointerEvent).pointerType
+          const next = pointer === "mouse" || !open
+          setOpen(next)
+          // From the keyboard, move into the menu.
+          if (next && e.detail === 0) {
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() =>
+                document.getElementById(id)?.querySelector("a")?.focus()
+              )
+            )
+          }
+        }}
+        className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-raynx-blue"
+      >
+        <Image src="/icons/chevron-down.svg" alt="" width={16} height={16} />
+      </button>
+    </div>
   )
 }
 
-// Figma "Navbar", node 224:671. The design only covers desktop; the menu
+// Figma "Navbar / V2", node 375:4395. The design only covers desktop; the menu
 // below `lg` follows the same styling.
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const scrolled = useScrolled()
+
+  // The id of the open mega menu, and whether it took over from another one.
+  const [{ menu, swap }, setMenus] = useState({
+    menu: null as string | null,
+    swap: false,
+  })
+  const setMenu = useCallback((id: string | null) => {
+    setMenus((now) =>
+      now.menu === id ? now : { menu: id, swap: !!now.menu && !!id }
+    )
+  }, [])
+  const header = useRef<HTMLElement>(null)
+  // A short grace period, so that a pointer slipping off does not shut the menu.
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const showMenu = (id: string | null) => {
+    clearTimeout(timer.current)
+    setMenu(id)
+  }
+
+  useEffect(() => {
+    if (!menu) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      if (document.getElementById(menu)?.contains(document.activeElement)) {
+        header.current
+          ?.querySelector<HTMLElement>(`[aria-controls="${menu}"]`)
+          ?.focus()
+      }
+      setMenu(null)
+    }
+    const onDown = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMenu(null)
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("pointerdown", onDown)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("pointerdown", onDown)
+    }
+  }, [menu, setMenu])
 
   return (
-    <header className="px-3 sm:px-6 lg:px-10">
+    <header ref={header} className="px-3 sm:px-6 lg:px-10">
       <div
-        className={cn(
-          // Solid white as drawn in Figma; frosted once content passes under it.
-          "transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none",
-          scrolled || open
-            ? "bg-white/70 shadow-[0_12px_32px_-12px_rgba(11,11,11,0.18)] backdrop-blur-xl backdrop-saturate-150"
-            : "bg-white"
-        )}
+        className="relative"
+        onPointerEnter={() => clearTimeout(timer.current)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return
+          timer.current = setTimeout(() => setMenu(null), 200)
+        }}
+        onBlur={(e) => {
+          const next = e.relatedTarget as Node | null
+          if (next && !e.currentTarget.contains(next)) showMenu(null)
+        }}
       >
-        <div className="flex items-center gap-6 px-4 py-3 lg:px-6 lg:py-4">
-          <div className="flex min-w-0 flex-1 items-center">
-            <Link
-              href="/"
-              aria-label="Raynx home"
-              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
-            >
-              <Logo />
-            </Link>
-          </div>
-
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-            {LINKS.map((link, i) => (
-              <Intro key={link.label} delay={0.15 + i * 0.05}>
-                <NavLink {...link} />
-              </Intro>
-            ))}
-          </nav>
-
-          <div className="flex items-center justify-end gap-3 lg:min-w-0 lg:flex-1">
-            <Intro delay={0.45} className="hidden sm:block">
-              <CtaButton href="/contact">Let’s talk</CtaButton>
-            </Intro>
-            <Intro delay={0.15} className="lg:hidden">
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                aria-label={open ? "Close menu" : "Open menu"}
-                onClick={() => setOpen(!open)}
-                className="flex size-[52px] flex-col items-center justify-center gap-1.5 bg-raynx-black"
+        <div
+          className={cn(
+            // Glass, so page content shows through. The edge is a ring so that it
+            // does not add to the 84px height.
+            "overflow-clip rounded-[20px] shadow-[0_8px_24px_rgba(10,10,26,0.06)] inset-ring inset-ring-white/85 backdrop-blur-md lg:rounded-[28px]",
+            open ? "bg-white/90" : "bg-white/68"
+          )}
+        >
+          <div className="flex items-center gap-6 px-4 py-3 lg:px-6 lg:py-4">
+            <div className="flex min-w-0 flex-1 items-center">
+              <Link
+                href="/"
+                aria-label="Raynx home"
+                className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
               >
-                <span
-                  className={cn(
-                    "h-0.5 w-5 bg-white transition-transform",
-                    open && "translate-y-1 rotate-45"
-                  )}
-                />
-                <span
-                  className={cn(
-                    "h-0.5 w-5 bg-white transition-transform",
-                    open && "-translate-y-1 -rotate-45"
-                  )}
-                />
-              </button>
-            </Intro>
+                <Logo />
+              </Link>
+            </div>
+
+            <nav
+              aria-label="Main"
+              className="hidden items-center gap-8 lg:flex"
+            >
+              {LINKS.map((link, i) => {
+                const mega = MENUS.find((item) => item.label === link.label)
+                return (
+                  <Intro key={link.label} delay={0.15 + i * 0.05}>
+                    {mega ? (
+                      <MenuLink
+                        {...link}
+                        id={mega.id}
+                        open={menu === mega.id}
+                        setOpen={(open) => showMenu(open ? mega.id : null)}
+                      />
+                    ) : (
+                      <div onPointerEnter={() => showMenu(null)}>
+                        <NavLink {...link} />
+                      </div>
+                    )}
+                  </Intro>
+                )
+              })}
+            </nav>
+
+            <div className="flex items-center justify-end gap-3 lg:min-w-0 lg:flex-1">
+              <Intro delay={0.45} className="hidden sm:block">
+                <CtaButton href="/contact" className={ROUNDED_CTA}>
+                  Let’s talk
+                </CtaButton>
+              </Intro>
+              <Intro delay={0.15} className="lg:hidden">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls="mobile-menu"
+                  aria-label={open ? "Close menu" : "Open menu"}
+                  onClick={() => setOpen(!open)}
+                  className="flex size-[52px] flex-col items-center justify-center gap-1.5 rounded-[14px] bg-raynx-black"
+                >
+                  <span
+                    className={cn(
+                      "h-0.5 w-5 bg-white transition-transform",
+                      open && "translate-y-1 rotate-45"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "h-0.5 w-5 bg-white transition-transform",
+                      open && "-translate-y-1 -rotate-45"
+                    )}
+                  />
+                </button>
+              </Intro>
+            </div>
           </div>
+
+          {open && (
+            <nav
+              id="mobile-menu"
+              aria-label="Mobile"
+              className="flex max-h-[calc(100svh-7rem)] flex-col overflow-y-auto overscroll-contain border-t border-raynx-canvas px-4 pb-4 lg:hidden"
+            >
+              {LINKS.map((link) => (
+                <NavLink
+                  key={link.label}
+                  {...link}
+                  onClick={close}
+                  className="justify-between border-b border-raynx-canvas py-4"
+                />
+              ))}
+              <CtaButton
+                href="/contact"
+                onClick={close}
+                className={cn("mt-4 justify-between sm:hidden", ROUNDED_CTA)}
+              >
+                Let’s talk
+              </CtaButton>
+            </nav>
+          )}
         </div>
 
-        {open && (
-          <nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            className="flex max-h-[calc(100svh-7rem)] flex-col overflow-y-auto overscroll-contain border-t border-raynx-canvas px-4 pb-4 lg:hidden"
-          >
-            {LINKS.map((link) => (
-              <NavLink
-                key={link.label}
-                {...link}
-                onClick={close}
-                className="justify-between border-b border-raynx-canvas py-4"
-              />
-            ))}
-            <CtaButton
-              href="/contact"
-              onClick={close}
-              className="mt-4 justify-between sm:hidden"
+        <MotionConfig reducedMotion="user">
+          {MENUS.map(({ id, Panel }) => (
+            // The wrapper spans the gap below the bar, so the pointer can cross it.
+            <div
+              key={id}
+              className={cn(
+                "absolute inset-x-0 top-full hidden pt-2 lg:block",
+                menu !== id && "pointer-events-none"
+              )}
             >
-              Let’s talk
-            </CtaButton>
-          </nav>
-        )}
+              <motion.div
+                id={id}
+                initial="closed"
+                animate={menu === id ? "open" : "closed"}
+                custom={swap}
+                variants={PANEL}
+                className="origin-top"
+              >
+                <Panel onNavigate={() => showMenu(null)} />
+              </motion.div>
+            </div>
+          ))}
+        </MotionConfig>
       </div>
     </header>
   )
