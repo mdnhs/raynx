@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/reveal-block"
 import { CtaButton } from "@/components/site/cta-button"
 import { RevealHeading, RevealWords } from "@/components/site/reveal"
 import { SectionBadge } from "@/components/site/section-badge"
+import type { Project } from "@/lib/projects"
 
 const PROJECTS = [
   {
@@ -49,11 +50,11 @@ const PROJECTS = [
 export function ProjectCard({
   project,
 }: {
-  project: (typeof PROJECTS)[number]
+  project: Project
 }) {
   return (
     <Link
-      href="/work"
+      href={project.href ?? "/work"}
       className="group flex flex-col gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-raynx-blue"
     >
       <div className="relative aspect-[588/440] overflow-clip">

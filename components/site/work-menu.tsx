@@ -53,6 +53,7 @@ const FEATURED = [
   {
     title: "Aerion: growth that feels natural",
     text: "+52% activation",
+    href: "/work/aerion",
     image: "/hero/tower.png",
     alt: "Landing page for Aerion",
   },
@@ -127,7 +128,7 @@ export function WorkMenu({ onNavigate }: { onNavigate: () => void }) {
             {FEATURED.map((item, i) => (
               <Rise key={item.title} step={4 + i} className="min-w-0 flex-1">
                 <Link
-                  href="/work"
+                  href={item.href ?? "/work"}
                   onClick={onNavigate}
                   className={cn("group flex flex-col gap-3", FOCUS)}
                 >

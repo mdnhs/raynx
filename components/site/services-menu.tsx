@@ -161,7 +161,7 @@ export function ServicesMenu({ onNavigate }: { onNavigate: () => void }) {
           </Rise>
           <Rise step={4} className="w-full">
             <Link
-              href="/work"
+              href="/work/aerion"
               onClick={onNavigate}
               tabIndex={-1}
               aria-hidden="true"
@@ -186,7 +186,7 @@ export function ServicesMenu({ onNavigate }: { onNavigate: () => void }) {
               </p>
             </div>
             <Link
-              href="/work"
+              href="/work/aerion"
               onClick={onNavigate}
               className={cn(LABEL, "group text-raynx-blue", FOCUS)}
             >

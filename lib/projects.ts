@@ -1,4 +1,13 @@
-export const PROJECTS = [
+export type Project = {
+  name: string
+  tags: string[]
+  image: string
+  alt: string
+  /** Its case study, if one is written. */
+  href?: string
+}
+
+export const PROJECTS: Project[] = [
   {
     name: "Fitness tracking app",
     tags: ["HealthTech", "Mobile app"],
@@ -22,6 +31,7 @@ export const PROJECTS = [
     tags: ["FinTech", "Website"],
     image: "/hero/tower.png",
     alt: "Landing page for Aerion",
+    href: "/work/aerion",
   },
   {
     name: "Digital agency website",
