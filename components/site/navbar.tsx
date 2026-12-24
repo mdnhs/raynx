@@ -253,7 +253,7 @@ export function Navbar() {
           className={cn(
             // Glass, so page content shows through. The edge is a ring so that it
             // does not add to the 84px height.
-            "overflow-clip rounded-[20px] shadow-[0_8px_24px_rgba(10,10,26,0.06)] inset-ring inset-ring-white/85 backdrop-blur-md lg:rounded-[28px]",
+            "overflow-clip rounded-[20px] [view-transition-name:site-header] shadow-[0_8px_24px_rgba(10,10,26,0.06)] inset-ring inset-ring-white/85 backdrop-blur-md lg:rounded-[28px]",
             open ? "bg-white/90" : "bg-white/68"
           )}
         >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 
+import { CountUp } from "@/components/site/stat-value"
 import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
 import { FeatureCard } from "@/components/site/feature-card"
@@ -160,7 +161,7 @@ export default function AboutPage() {
                     {label}
                   </dt>
                   <dd className="font-display text-[32px] leading-none font-medium tracking-[-0.03em] md:text-[44px]">
-                    {value}
+                    <CountUp value={value} />
                   </dd>
                 </div>
               ))}

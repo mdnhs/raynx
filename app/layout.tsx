@@ -5,6 +5,7 @@ import { ReactLenis } from "lenis/react"
 import { Footer } from "@/components/site/footer"
 import { Magnetic } from "@/components/site/magnetic"
 import { PageTransition } from "@/components/site/page-transition"
+import { ScrollTop } from "@/components/site/scroll-top"
 import { Navbar } from "@/components/site/navbar"
 import "lenis/dist/lenis.css"
 import "./globals.css"
@@ -52,7 +53,7 @@ export default function RootLayout({
         />
         <Magnetic />
         <div className="min-h-svh overflow-x-clip pt-3 pb-3 lg:pt-5 lg:pb-5">
-          <div className="sticky top-3 z-50 mx-auto w-full max-w-[1440px] [view-transition-name:site-header] lg:top-5 lg:px-5">
+          <div className="sticky top-3 z-50 mx-auto w-full max-w-[1440px] lg:top-5 lg:px-5">
             <Navbar />
           </div>
           <PageTransition>{children}</PageTransition>
@@ -60,6 +61,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </div>
+        <ScrollTop />
       </body>
     </html>
   )

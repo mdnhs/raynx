@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CountUp } from "@/components/site/stat-value"
 import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
 import { FeatureCard } from "@/components/site/feature-card"
@@ -124,7 +125,7 @@ export default function ProcessPage() {
               className="flex min-w-0 flex-col gap-2.5 border-raynx-line px-5 py-8 not-first:border-l max-lg:nth-3:border-l-0 max-lg:nth-[n+3]:border-t lg:px-10 lg:py-12"
             >
               <p className="font-display text-[32px] leading-none font-medium tracking-[-0.03em] lg:text-5xl">
-                {value}
+                <CountUp value={value} />
               </p>
               <p className="text-[15px] leading-[1.5] text-raynx-muted">
                 {label}
@@ -251,7 +252,9 @@ export default function ProcessPage() {
                       {type}
                     </th>
                     <td className="pl-3 md:pl-6">{duration}</td>
-                    <td className="pl-3 text-right md:pl-6">{price}</td>
+                    <td className="pl-3 text-right md:pl-6">
+                      <CountUp value={price} />
+                    </td>
                   </tr>
                 ))}
               </tbody>

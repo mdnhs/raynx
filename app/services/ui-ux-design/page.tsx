@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
+import { CountUp } from "@/components/site/stat-value"
 import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
 import { Faq } from "@/components/site/faq"
@@ -177,7 +178,7 @@ export default function UiUxDesignPage() {
                       {label}
                     </dt>
                     <dd className="font-display text-[32px] leading-[1.1] font-medium tracking-[-0.02em]">
-                      {value}
+                      <CountUp value={value} />
                     </dd>
                   </div>
                 ))}

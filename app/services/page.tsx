@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 
+import { CountUp } from "@/components/site/stat-value"
 import { ComparisonTable } from "@/components/site/comparison-table"
 import { CtaBanner } from "@/components/site/cta-banner"
 import { CtaButton } from "@/components/site/cta-button"
@@ -208,7 +209,7 @@ export default function ServicesPage() {
                   <div className="flex flex-col gap-3">
                     <p className="flex flex-wrap items-baseline gap-x-2">
                       <span className="font-display text-5xl leading-none font-medium tracking-[-0.03em] xl:text-[56px]">
-                        {plan.price}
+                        <CountUp value={plan.price} />
                       </span>
                       <span className={cn("text-[15px] leading-[1.5]", muted)}>
                         {plan.unit}
